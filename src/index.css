@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-bordeaux: #6B0F1A;
+  --color-bordeaux-dark: #4A0911;
+  --color-bordeaux-soft: #FBF2F3;
+  --color-bordeaux-light: #8A1C2A;
+  --color-gold: #B8964A;
+  --color-gold-light: #D4BE8A;
+  --color-gold-tint: #FAF6ED;
+  --color-ivory: #FAF9F7;
+  --color-ink: #241719;
+  --color-muted: #635054;
+  --color-line: #EAE3E4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #241719;
+  }
+
+  html.dark {
+    background-color: #2A0A0E;
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splashPulseBar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fade-in-soft {
+  animation: fadeInSoft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-splash-bar {
+  transform-origin: left;
+  animation: splashPulseBar 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in-soft,
+  .animate-splash-bar {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF9F7;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #2A0A0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CBCE;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #5E1A24;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6B0F1A;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #B8964A;
+}
